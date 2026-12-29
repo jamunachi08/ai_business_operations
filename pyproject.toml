@@ -1,0 +1,23 @@
+[project]
+name = "ai_business_operations"
+authors = [{ name = "AlphaX — Neotec Integrated Solutions", email = "info@neotec.ai" }]
+description = "AI briefings, risk-gated workflows, natural-language rules and questions for ERPNext"
+requires-python = ">=3.10"
+readme = "README.md"
+dynamic = ["version"]
+dependencies = []  # requests ships with Frappe; no extra packages needed
+
+[build-system]
+requires = ["flit_core >=3.4,<4"]
+build-backend = "flit_core.buildapi"
+
+[tool.bench.frappe-dependencies]
+frappe = ">=15.0.0,<17.0.0"
+erpnext = ">=15.0.0,<17.0.0"
+
+[tool.ruff]
+line-length = 140
+target-version = "py310"
+
+[tool.ruff.format]
+indent-style = "tab"

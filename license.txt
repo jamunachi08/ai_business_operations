@@ -1,0 +1,5 @@
+Copyright (c) 2026 AlphaX — Neotec Integrated Solutions. All rights reserved.
+
+This software is proprietary. Use, copying, modification and distribution are
+permitted only under a written licence agreement with Neotec Integrated
+Solutions (info@neotec.ai).

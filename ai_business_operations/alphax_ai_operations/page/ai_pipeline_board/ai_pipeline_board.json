@@ -1,0 +1,32 @@
+{
+ "content": null,
+ "creation": "2026-12-21 10:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Page",
+ "idx": 0,
+ "modified": "2026-12-21 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "AlphaX AI Operations",
+ "name": "ai-pipeline-board",
+ "owner": "Administrator",
+ "page_name": "ai-pipeline-board",
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "AI Operations Specialist"
+  },
+  {
+   "role": "Sales Manager"
+  },
+  {
+   "role": "Sales User"
+  }
+ ],
+ "script": null,
+ "standard": "Yes",
+ "style": null,
+ "system_page": 0,
+ "title": "AI Pipeline Board"
+}

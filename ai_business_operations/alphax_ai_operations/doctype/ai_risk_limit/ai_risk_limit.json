@@ -1,0 +1,206 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-21 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 0,
+ "engine": "InnoDB",
+ "field_order": [
+  "limit_name",
+  "is_active",
+  "applies_to",
+  "company",
+  "limit_type",
+  "threshold",
+  "column_break_1",
+  "action",
+  "enforce_on",
+  "workflow_state",
+  "applies_to_role",
+  "override_role",
+  "section_msg",
+  "message"
+ ],
+ "fields": [
+  {
+   "fieldname": "limit_name",
+   "fieldtype": "Data",
+   "label": "Limit Name",
+   "reqd": 1,
+   "in_list_view": 1,
+   "bold": 1
+  },
+  {
+   "fieldname": "is_active",
+   "fieldtype": "Check",
+   "label": "Active",
+   "default": "1",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "applies_to",
+   "fieldtype": "Select",
+   "label": "Applies To",
+   "options": "Sales Order\nQuotation\nOpportunity\nSales Invoice\nPurchase Order\nPurchase Invoice\nJournal Entry\nPayment Entry",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "description": "Empty = all companies"
+  },
+  {
+   "fieldname": "limit_type",
+   "fieldtype": "Select",
+   "label": "Limit Type",
+   "reqd": 1,
+   "in_list_view": 1,
+   "options": "Max Document Amount\nMax Customer Outstanding\nMax Credit Utilization %\nMax Customer Concentration %\nMin Gross Margin %\nMax Discount %\nMax Daily Total per User"
+  },
+  {
+   "fieldname": "threshold",
+   "fieldtype": "Float",
+   "label": "Threshold",
+   "reqd": 1,
+   "in_list_view": 1,
+   "description": "Amounts in company currency; percentages as 0-100."
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "action",
+   "fieldtype": "Select",
+   "label": "Action",
+   "options": "Block\nWarn",
+   "default": "Block",
+   "reqd": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "enforce_on",
+   "fieldtype": "Select",
+   "label": "Enforce On",
+   "options": "Save\nSubmit\nSave and Submit\nWorkflow Transition",
+   "default": "Submit",
+   "reqd": 1
+  },
+  {
+   "fieldname": "workflow_state",
+   "fieldtype": "Data",
+   "label": "Target Workflow State",
+   "depends_on": "eval:doc.enforce_on==\"Workflow Transition\"",
+   "description": "Gate transitions into this state. Empty = every transition."
+  },
+  {
+   "fieldname": "applies_to_role",
+   "fieldtype": "Link",
+   "label": "Only for Users with Role",
+   "options": "Role",
+   "description": "Role-based quota: limit applies only to holders of this role."
+  },
+  {
+   "fieldname": "override_role",
+   "fieldtype": "Link",
+   "label": "Override Role",
+   "options": "Role",
+   "description": "Holders may proceed past a Block (logged as Overridden). Empty = settings default."
+  },
+  {
+   "fieldname": "section_msg",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "message",
+   "fieldtype": "Small Text",
+   "label": "Custom Message",
+   "description": "Optional. Placeholders: {measured}, {threshold}, {doc.name}"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 0,
+ "issingle": 0,
+ "links": [],
+ "modified": "2026-12-21 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "AlphaX AI Operations",
+ "name": "AI Risk Limit",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "AI Operations Specialist",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "AI Risk Approver",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1,
+   "share": 0
+  },
+  {
+   "role": "Accounts Manager",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1,
+   "share": 0
+  },
+  {
+   "role": "Sales Manager",
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 0,
+   "export": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1,
+   "share": 0
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "autoname": "AIRL-.#####",
+ "naming_rule": "Expression (old style)",
+ "title_field": "limit_name",
+ "search_fields": "limit_name,applies_to,limit_type",
+ "show_title_field_in_link": 1
+}
